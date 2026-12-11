@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <rect width="48" height="48" rx="10" fill="#10252c"/>
+  <circle cx="24" cy="24" r="19" fill="none" stroke="#f3f5f3" stroke-width="1.2"/>
+  <circle cx="24" cy="24" r="15.5" fill="none" stroke="#c5a66f" stroke-width="1"/>
+  <g stroke="#f3f5f3" stroke-width="1.6" stroke-linecap="round">
+    <line x1="24" y1="6" x2="24" y2="9.5"/>
+    <line x1="42" y1="24" x2="38.5" y2="24"/>
+    <line x1="24" y1="42" x2="24" y2="38.5"/>
+    <line x1="6" y1="24" x2="9.5" y2="24"/>
+  </g>
+  <text x="24" y="28.5" text-anchor="middle" fill="#f3f5f3" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="0.5">CL</text>
+</svg>
