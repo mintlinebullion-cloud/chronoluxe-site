@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { ArrowLeft, Mail, Phone } from 'lucide-react'
-import { ProductVisual } from '@/components/product-visual'
+import { ProductGallery } from '@/components/product-gallery'
 import { BuyNow } from '@/components/buy-now'
 import { cms, formatPrice, inventoryLabels, isPurchasable, type ProductEntry } from '@/lib/cms'
 
@@ -34,9 +34,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     <main className="site-container min-h-[70vh] py-10 sm:py-14">
       <Link href={`/${product.data.category}`} className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft aria-hidden="true" size={15} /> Back to {product.data.category}</Link>
       <div className="mt-8 grid gap-9 lg:grid-cols-2 lg:gap-14">
-        <div className="relative aspect-[4/3] overflow-hidden bg-muted">
-          <ProductVisual product={product} priority sizes="(max-width: 1024px) 100vw, 50vw" />
-        </div>
+        <ProductGallery product={product} />
         <div className="flex flex-col justify-center">
           <p className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">{[product.data.brand, product.data.condition].filter(Boolean).join(' · ')}</p>
           <h1 className="mt-3 text-balance text-4xl font-medium tracking-[-0.04em] text-foreground">{product.title}</h1>

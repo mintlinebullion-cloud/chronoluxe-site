@@ -1,25 +1,38 @@
 import Image from 'next/image'
-import type { ProductEntry } from '@/lib/cms'
+import { getDisplayPhotos, isPermittedPhoto, type ProductEntry, type ProductPhoto } from '@/lib/cms'
+
+export function photoBadge(photo: ProductPhoto) {
+  if (!isPermittedPhoto(photo)) return 'Illustrative image'
+  if (!photo.showsActualPiece) return photo.source === 'brand-press' ? 'Brand image · not the actual piece' : 'Reference image · not the actual piece'
+  return null
+}
+
+export function PhotoBadge({ photo }: { photo: ProductPhoto }) {
+  const label = photoBadge(photo)
+  if (!label) return null
+  return (
+    <span className="absolute bottom-3 left-3 bg-primary/85 px-2 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-primary-foreground">
+      {label}
+    </span>
+  )
+}
 
 export function ProductVisual({ product, sizes, priority }: { product: ProductEntry; sizes: string; priority?: boolean }) {
-  const { image, imageIsIllustrative, brand, model, reference } = product.data
+  const { brand, model, reference } = product.data
+  const [photo] = getDisplayPhotos(product)
 
-  if (image) {
+  if (photo) {
     return (
       <>
         <Image
-          src={image}
-          alt={imageIsIllustrative ? `Illustrative image in the style of the ${brand} ${model}` : `${brand} ${model}`}
+          src={photo.src}
+          alt={photo.alt}
           fill
           priority={priority}
           sizes={sizes}
           className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
         />
-        {imageIsIllustrative && (
-          <span className="absolute bottom-3 left-3 bg-primary/85 px-2 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-primary-foreground">
-            Illustrative image
-          </span>
-        )}
+        <PhotoBadge photo={photo} />
       </>
     )
   }

@@ -8,8 +8,12 @@ model: "Seamaster Diver 300M, blue dial"
 reference: "210.30.42.20.03.001"
 category: watches
 inventoryStatus: on-request
-image: /v0-cms/products/blue-wave-diver.png
-imageIsIllustrative: true
+photos:
+  - src: /v0-cms/products/blue-wave-diver.png
+    alt: "Illustrative image in the style of the Omega Seamaster Diver 300M, blue dial, reference 210.30.42.20.03.001; not a photograph of the actual piece"
+    source: illustrative
+    credit: "Generated illustration; not a licensed product photo"
+    showsActualPiece: false
 deliveryTerms: "Insured delivery within the UAE only. Timing confirmed once the piece is secured."
 returnTerms: "7 days from delivery, unworn with all original packaging and documents. See the returns policy."
 additionalFees: "Final AED price, including any delivery charge, is confirmed in writing before you commit."
