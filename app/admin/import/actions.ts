@@ -17,13 +17,25 @@ export type ImportState =
 
 const UPSERT_FIELDS = [
   'slug', 'category', 'brand', 'model', 'reference', 'condition', 'boxAndPapers', 'startingBidAED', 'papersDetails',
-  'year', 'serialPrivate', 'reserveAED', 'depositAED', 'photoFiles', 'notes', 'importId',
+  'year', 'serialPrivate', 'reserveAED', 'depositAED', 'photoFiles', 'notes', 'publicNotes', 'importId',
 ] as const
 
 const MIGRATION_HINT = 'The import tables do not exist yet. Run scripts/006-imported-lots.sql first.'
 
+const CONDITION_HINT = 'The database is not ready for these columns yet. Run scripts/007-lot-condition.sql first.'
+
+function errorCode(error: unknown) {
+  const { code, cause } = (error ?? {}) as { code?: string; cause?: { code?: string } }
+  return code ?? cause?.code
+}
+
 function isMissingTable(error: unknown) {
-  return (error as { code?: string })?.code === '42P01'
+  return errorCode(error) === '42P01'
+}
+
+/** 42703: public_notes is missing. 23514: the old New-only check is still in place. */
+function needsConditionMigration(error: unknown) {
+  return errorCode(error) === '42703' || errorCode(error) === '23514'
 }
 
 function toPreviewRow(lot: ParsedLot): PreviewRow {
@@ -117,6 +129,7 @@ export async function commitImport(_prev: ImportState, formData: FormData): Prom
           depositAED: lot.depositAED,
           photoFiles: lot.photoFiles,
         notes: lot.notes,
+        publicNotes: lot.publicNotes,
         importId: auditRow.id,
       }))
       // One statement for the whole batch: lot numbers are unique within the file, so no row is touched twice.
@@ -140,7 +153,8 @@ export async function commitImport(_prev: ImportState, formData: FormData): Prom
     return { status: 'committed', ...result }
   } catch (error) {
     if (isMissingTable(error)) return { status: 'error', message: MIGRATION_HINT }
-    if ((error as { code?: string })?.code === '23505') return { status: 'error', message: 'Two lots produce the same page address. Change a brand or model and try again.' }
+    if (needsConditionMigration(error)) return { status: 'error', message: CONDITION_HINT }
+    if (errorCode(error) === '23505') return { status: 'error', message: 'Two lots produce the same page address. Change a brand or model and try again.' }
     throw error
   }
 }

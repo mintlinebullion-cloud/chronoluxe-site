@@ -1,9 +1,13 @@
 import { createHash } from 'node:crypto'
+import { LOT_CONDITIONS, parseLotCondition, type LotCondition } from '@/lib/lot-conditions'
 
 export const LOT_COLUMNS = [
   'lot_no', 'category', 'brand', 'model', 'reference', 'condition', 'box_and_papers', 'papers_details',
-  'year', 'serial_private', 'starting_bid_AED', 'reserve_AED', 'deposit_AED', 'photo_files', 'notes',
+  'year', 'serial_private', 'starting_bid_AED', 'reserve_AED', 'deposit_AED', 'photo_files', 'notes', 'public_notes',
 ] as const
+
+/** Columns a file may leave out. */
+const OPTIONAL_COLUMNS: readonly string[] = ['public_notes']
 
 export const MAX_LOTS = 146
 /** 146 rows with every text field at its maximum stay under this, and under the 1 MB server action body limit. */
@@ -16,7 +20,7 @@ export type ParsedLot = {
   brand: string
   model: string
   reference: string | null
-  condition: 'New'
+  condition: LotCondition
   boxAndPapers: boolean
   papersDetails: string | null
   year: number | null
@@ -26,6 +30,7 @@ export type ParsedLot = {
   depositAED: number | null
   photoFiles: string[]
   notes: string | null
+  publicNotes: string | null
 }
 
 export type RowIssue = { row: number; field?: string; message: string }
@@ -89,7 +94,7 @@ export function checkLotCsv(text: string): ImportCheck {
 
   const header = rows[0].map((cell) => cell.trim().toLowerCase())
   const expected = LOT_COLUMNS.map((column) => column.toLowerCase())
-  const missing = expected.filter((column) => !header.includes(column))
+  const missing = expected.filter((column) => !header.includes(column) && !OPTIONAL_COLUMNS.includes(column))
   const unknown = header.filter((column) => !expected.includes(column))
   if (missing.length) errors.push({ row: 1, message: `Missing columns: ${missing.join(', ')}` })
   if (unknown.length) errors.push({ row: 1, message: `Unknown columns: ${unknown.join(', ')}` })
@@ -137,9 +142,10 @@ export function checkLotCsv(text: string): ImportCheck {
     const papersDetails = text('papers_details', 500, false)
     const serialPrivate = text('serial_private', 80, false)
     const notes = text('notes', 2000, false)
+    const publicNotes = text('public_notes', 500, false)
 
-    const condition = cell('condition')
-    if (condition.toLowerCase() !== 'new') issue('condition', 'Must be "New".')
+    const condition = parseLotCondition(cell('condition'))
+    if (!condition) issue('condition', `Must be one of: ${LOT_CONDITIONS.join(', ')}.`)
 
     const boxRaw = cell('box_and_papers').toLowerCase()
     const boxAndPapers = ['yes', 'y', 'true', '1'].includes(boxRaw) ? true : ['no', 'n', 'false', '0'].includes(boxRaw) ? false : null
@@ -166,7 +172,7 @@ export function checkLotCsv(text: string): ImportCheck {
     if (slug && seenSlugs.has(slug)) issue('slug', `Page address "${slug}" appears more than once.`)
     else if (slug) seenSlugs.add(slug)
 
-    if (slug && lotNo !== null && category && brand && model && boxAndPapers !== null && year !== undefined && condition.toLowerCase() === 'new') {
+    if (slug && lotNo !== null && category && brand && model && boxAndPapers !== null && year !== undefined && condition) {
       lots.push({
         lotNo,
         slug,
@@ -174,7 +180,7 @@ export function checkLotCsv(text: string): ImportCheck {
         brand,
         model,
         reference,
-        condition: 'New',
+        condition,
         boxAndPapers,
         papersDetails,
         year,
@@ -184,6 +190,7 @@ export function checkLotCsv(text: string): ImportCheck {
         depositAED,
         photoFiles,
         notes,
+        publicNotes,
       })
     }
   })

@@ -4,6 +4,7 @@ import { and, asc, eq, inArray } from 'drizzle-orm'
 import { db } from '@/lib/db'
 import { importedLotsPublic, listingPhotos } from '@/lib/db/schema'
 import { isPermittedPhoto } from '@/lib/listing-rules'
+import { parseLotCondition, type LotCondition } from '@/lib/lot-conditions'
 
 export type PublicImportedLot = {
   slug: string
@@ -12,7 +13,8 @@ export type PublicImportedLot = {
   brand: string
   model: string
   reference: string | null
-  condition: 'New'
+  condition: LotCondition
+  publicNotes: string | null
   boxAndPapers: boolean
   startingBidAED: number | null
   photos: { id: number; src: string; alt: string; width: number; height: number }[]
@@ -29,6 +31,19 @@ const publicColumns = {
   condition: importedLotsPublic.condition,
   boxAndPapers: importedLotsPublic.boxAndPapers,
   startingBidAED: importedLotsPublic.startingBidAED,
+}
+
+const columnsWithNotes = { ...publicColumns, publicNotes: importedLotsPublic.publicNotes }
+
+/** Before scripts/007 has been run the view has no public_notes column; read without it. */
+async function selectLots<T>(read: (columns: typeof publicColumns) => Promise<T>): Promise<T> {
+  try {
+    return await read(columnsWithNotes)
+  } catch (error) {
+    const { code, cause } = (error ?? {}) as { code?: string; cause?: { code?: string } }
+    if ((code ?? cause?.code) !== '42703') throw error
+    return read(publicColumns)
+  }
 }
 
 const photoColumns = {
@@ -48,7 +63,11 @@ export function validPrice(value: unknown): number | null {
 }
 
 async function withOwnerPhotos(rows: (typeof publicColumns extends infer C ? { [K in keyof C]: unknown } : never)[]) {
-  const lots = rows as Omit<PublicImportedLot, 'photos'>[]
+  // A row with a condition the site does not know is hidden rather than relabelled.
+  const lots = (rows as (Omit<PublicImportedLot, 'photos' | 'condition' | 'publicNotes'> & { condition: unknown; publicNotes?: string | null })[]).flatMap((row) => {
+    const condition = parseLotCondition(row.condition)
+    return condition ? [{ ...row, condition, publicNotes: row.publicNotes ?? null }] : []
+  })
   if (lots.length === 0) return []
   const photos = await db
     .select(photoColumns)
@@ -65,7 +84,6 @@ async function withOwnerPhotos(rows: (typeof publicColumns extends infer C ? { [
   return lots
     .map((lot) => ({
       ...lot,
-      condition: 'New' as const,
       startingBidAED: validPrice(lot.startingBidAED),
       photos: (photosBySlug.get(lot.slug) ?? [])
         .sort((a, b) => Number(b.isMain) - Number(a.isMain) || a.position - b.position)
@@ -77,7 +95,7 @@ async function withOwnerPhotos(rows: (typeof publicColumns extends infer C ? { [
 /** Lots without an owner photo are not public. Returns [] until the migration has been run. */
 export async function getPublicImportedLots(): Promise<PublicImportedLot[]> {
   try {
-    const rows = await db.select(publicColumns).from(importedLotsPublic).orderBy(asc(importedLotsPublic.lotNo))
+    const rows = await selectLots((columns) => db.select(columns).from(importedLotsPublic).orderBy(asc(importedLotsPublic.lotNo)))
     return await withOwnerPhotos(rows)
   } catch (error) {
     console.error('Imported lot lookup failed', error)
@@ -88,7 +106,7 @@ export async function getPublicImportedLots(): Promise<PublicImportedLot[]> {
 export async function getPublicImportedLot(slug: string): Promise<PublicImportedLot | null> {
   if (!/^[a-z0-9-]{1,120}$/.test(slug)) return null
   try {
-    const rows = await db.select(publicColumns).from(importedLotsPublic).where(eq(importedLotsPublic.slug, slug))
+    const rows = await selectLots((columns) => db.select(columns).from(importedLotsPublic).where(eq(importedLotsPublic.slug, slug)))
     return (await withOwnerPhotos(rows))[0] ?? null
   } catch (error) {
     console.error('Imported lot lookup failed', error)

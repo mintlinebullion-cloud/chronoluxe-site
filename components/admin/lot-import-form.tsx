@@ -70,6 +70,7 @@ export function LotImportForm() {
                   <tr>
                     <th scope="col" className="px-3 py-2">Lot</th>
                     <th scope="col" className="px-3 py-2">Piece</th>
+                    <th scope="col" className="px-3 py-2">Condition and public note</th>
                     <th scope="col" className="px-3 py-2">Box and papers</th>
                     <th scope="col" className="px-3 py-2">Opening bid (public)</th>
                     <th scope="col" className="px-3 py-2">Private: serial, reserve, deposit, year</th>
@@ -84,6 +85,10 @@ export function LotImportForm() {
                         {row.brand} {row.model}
                         {row.reference ? ` · ${row.reference}` : ''}
                         <span className="block font-mono text-xs text-muted-foreground">/lots/{row.slug}</span>
+                      </td>
+                      <td className="px-3 py-2">
+                        {row.condition}
+                        {row.publicNotes ? <span className="block text-xs text-muted-foreground">{row.publicNotes}</span> : null}
                       </td>
                       <td className="px-3 py-2">{row.boxAndPapers ? 'Yes' : 'No'}</td>
                       <td className="px-3 py-2">{aed(row.startingBidAED)}</td>

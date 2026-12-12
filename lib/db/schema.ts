@@ -218,6 +218,7 @@ export const importedLotsAdmin = pgTable('imported_lots', {
   depositAED: integer('deposit_aed'),
   photoFiles: jsonb('photo_files').$type<string[]>().notNull().default([]),
   notes: text('notes'),
+  publicNotes: text('public_notes'),
   importId: integer('import_id').notNull(),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
@@ -235,6 +236,7 @@ export const importedLotsPublic = pgView('imported_lots_public', {
   condition: text('condition').notNull(),
   boxAndPapers: boolean('box_and_papers').notNull(),
   startingBidAED: integer('starting_bid_aed'),
+  publicNotes: text('public_notes'),
 }).existing()
 
 export type Auction = typeof auctions.$inferSelect

@@ -54,8 +54,22 @@ describe('lot CSV import', () => {
     const rows = lots(146)
     rows[72] = row(73, { condition: 'Used' })
     const result = checkLotCsv(csv(rows))
-    expect(result.errors).toEqual([{ row: 74, field: 'condition', message: 'Must be "New".' }])
+    expect(result.errors).toEqual([{ row: 74, field: 'condition', message: 'Must be one of: New, Unworn, Pre-owned - excellent, Pre-owned - good, Pre-owned - fair.' }])
     expect(result.lots).toEqual([])
+  })
+
+  it('keeps the real condition and public note', () => {
+    const result = checkLotCsv(csv([row(1, { condition: 'pre-owned - GOOD', public_notes: 'Aftermarket diamond setting' })]))
+    expect(result.errors).toEqual([])
+    expect(result.lots[0]).toMatchObject({ condition: 'Pre-owned - good', publicNotes: 'Aftermarket diamond setting' })
+  })
+
+  it('accepts a file without the optional public_notes column', () => {
+    const columns = LOT_COLUMNS.filter((column) => column !== 'public_notes')
+    const record = row(1)
+    const result = checkLotCsv([columns.join(','), columns.map((column) => quote(record[column] ?? '')).join(',')].join('\n'))
+    expect(result.errors).toEqual([])
+    expect(result.lots).toHaveLength(1)
   })
 
   it('rejects duplicate lot numbers', () => {
