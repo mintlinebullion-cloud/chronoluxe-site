@@ -1,16 +1,17 @@
 import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
-import type { InfoItem } from '@/lib/auction-info'
+import type { InfoItem, InfoPageCopy } from '@/lib/auction-info'
 
-type Props = { eyebrow: string; title: string; intro: string; items: InfoItem[]; asQuestions?: boolean }
+type Props = { copy: InfoPageCopy; items: InfoItem[]; asQuestions?: boolean }
 
-export function AuctionInfoPage({ eyebrow, title, intro, items, asQuestions }: Props) {
+export function AuctionInfoPage({ copy, items, asQuestions }: Props) {
+  const { eyebrow, title, intro, backLabel } = copy
   return (
     <main id="main" className="min-h-[70vh]">
       <section className="bg-primary text-primary-foreground">
         <div className="site-container flex flex-col gap-5 py-12 sm:py-16">
           <Link href="/auctions" className="inline-flex min-h-11 w-fit items-center gap-2 text-sm text-primary-foreground/75 hover:text-primary-foreground">
-            <ArrowLeft aria-hidden="true" size={16} /> Auction dates
+            <ArrowLeft aria-hidden="true" size={16} className="rtl:rotate-180" /> {backLabel}
           </Link>
           <p className="text-xs uppercase tracking-[0.24em] text-accent">{eyebrow}</p>
           <h1 className="text-balance font-serif text-4xl leading-tight sm:text-5xl">{title}</h1>

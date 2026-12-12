@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { PageRenderer } from '@/components/page-renderer'
 import { cms, type SitePage } from '@/lib/cms'
+import { getLocale } from '@/lib/locale'
+import { localizePage } from '@/lib/page-translations'
 import { RETIRED_PAGE_SLUGS } from '@/lib/retired-pages'
 
 export const revalidate = 60
@@ -12,7 +14,8 @@ type SearchParams = Promise<Record<string, string | string[] | undefined>>
 async function getLivePage(slug: string) {
   if (RETIRED_PAGE_SLUGS.has(slug)) return null
   const page = (await cms.getEntry('pages', slug)) as SitePage | null
-  return page && page.data.status === 'published' ? page : null
+  if (!page || page.data.status !== 'published') return null
+  return localizePage(page, await getLocale())
 }
 
 export async function generateStaticParams() {
