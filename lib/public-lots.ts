@@ -56,13 +56,18 @@ async function withOwnerPhotos(rows: (typeof publicColumns extends infer C ? { [
     .where(and(inArray(listingPhotos.listingSlug, lots.map((lot) => lot.slug)), eq(listingPhotos.source, 'owner')))
     .orderBy(asc(listingPhotos.position))
 
+  const photosBySlug = new Map<string, typeof photos>()
+  for (const photo of photos) {
+    if (!isPermittedPhoto(photo)) continue
+    photosBySlug.set(photo.listingSlug, [...(photosBySlug.get(photo.listingSlug) ?? []), photo])
+  }
+
   return lots
     .map((lot) => ({
       ...lot,
       condition: 'New' as const,
       startingBidAED: validPrice(lot.startingBidAED),
-      photos: photos
-        .filter((photo) => photo.listingSlug === lot.slug && isPermittedPhoto(photo))
+      photos: (photosBySlug.get(lot.slug) ?? [])
         .sort((a, b) => Number(b.isMain) - Number(a.isMain) || a.position - b.position)
         .map((photo) => ({ id: photo.id, src: `/api/listing-photos/${photo.id}`, alt: photo.altText, width: photo.width, height: photo.height })),
     }))

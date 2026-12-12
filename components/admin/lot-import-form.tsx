@@ -2,7 +2,7 @@
 
 import { useActionState } from 'react'
 import { commitImport, previewImport, type ImportState } from '@/app/admin/import/actions'
-import { LOT_COLUMNS } from '@/lib/lot-import'
+import { LOT_COLUMNS, MAX_LOTS } from '@/lib/lot-import'
 
 const initial: ImportState = { status: 'idle' }
 const aed = (value: number | null) => (value === null ? 'Hidden' : `AED ${value.toLocaleString('en-AE')}`)
@@ -36,7 +36,7 @@ export function LotImportForm() {
         <p className="text-sm leading-relaxed text-muted-foreground">
           {'Columns, in any order: '}
           <span className="font-mono text-xs">{LOT_COLUMNS.join(', ')}</span>
-          {'. Up to 12 lots. Nothing is saved until you confirm the preview.'}
+          {`. Up to ${MAX_LOTS} lots in one file. No photo links: upload owner photos separately in admin. Nothing is saved until you confirm the preview.`}
         </p>
         <input id="lot-csv" name="file" type="file" accept=".csv,text/csv" required className="text-sm text-foreground" />
         <button type="submit" disabled={previewing} className="min-h-11 w-fit rounded-sm bg-primary px-5 text-sm text-primary-foreground disabled:opacity-60">

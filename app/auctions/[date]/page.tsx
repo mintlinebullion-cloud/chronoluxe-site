@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { getPublicLots } from '@/lib/auction-lots'
 import { START_TIME_PENDING, describeAuctionDate, getUpcomingAuctions, isAuctionDate } from '@/lib/auction-schedule'
+import { PAGE_SIZE, type RawSearchParams } from '@/lib/collection-query'
 import { formatAED } from '@/lib/format'
 
 type Params = Promise<{ date: string }>
@@ -20,8 +21,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   }
 }
 
-export default async function AuctionLotsPage({ params }: { params: Params }) {
+export default async function AuctionLotsPage({ params, searchParams }: { params: Params; searchParams: Promise<RawSearchParams> }) {
   const { date } = await params
+  const { page: rawPage } = await searchParams
   if (!isAuctionDate(date)) notFound()
   const described = describeAuctionDate(date)
   if (!described) notFound()
@@ -31,6 +33,12 @@ export default async function AuctionLotsPage({ params }: { params: Params }) {
     console.error('Lot lookup failed', error)
     return []
   })
+  const totalPages = Math.max(1, Math.ceil(lots.length / PAGE_SIZE))
+  const requested = typeof rawPage === 'string' && /^\d{1,4}$/.test(rawPage) ? Number(rawPage) : 1
+  const currentPage = Math.min(Math.max(requested, 1), totalPages)
+  const start = (currentPage - 1) * PAGE_SIZE
+  const pageLots = lots.slice(start, start + PAGE_SIZE)
+  const pageHref = (target: number) => (target === 1 ? `/auctions/${date}` : `/auctions/${date}?page=${target}`)
 
   return (
     <main id="main" className="min-h-[70vh]">
@@ -62,8 +70,14 @@ export default async function AuctionLotsPage({ params }: { params: Params }) {
             Lots are announced before each auction.
           </p>
         ) : (
-          <ol className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            {lots.map((lot) => (
+          <>
+          {lots.length > PAGE_SIZE && (
+            <p className="mb-8 text-sm text-muted-foreground">
+              Showing lots {start + 1} to {start + pageLots.length} of {lots.length}
+            </p>
+          )}
+          <ol start={start + 1} className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            {pageLots.map((lot) => (
               <li key={lot.id}>
                 <article className="flex flex-col gap-4">
                   <div className="relative aspect-square overflow-hidden rounded-sm bg-muted">
@@ -102,6 +116,28 @@ export default async function AuctionLotsPage({ params }: { params: Params }) {
               </li>
             ))}
           </ol>
+          {totalPages > 1 && (
+            <nav aria-label="Pagination" className="mt-14 flex items-center justify-between gap-4 border-t border-border pt-8">
+              {currentPage > 1 ? (
+                <Link href={pageHref(currentPage - 1)} rel="prev" className="inline-flex min-h-11 items-center gap-2 rounded-sm border border-border px-4 text-sm text-foreground transition-colors hover:border-foreground/40">
+                  <ArrowLeft aria-hidden="true" size={16} /> Previous
+                </Link>
+              ) : (
+                <span />
+              )}
+              <p className="text-sm text-muted-foreground" aria-current="page">
+                Page {currentPage} of {totalPages}
+              </p>
+              {currentPage < totalPages ? (
+                <Link href={pageHref(currentPage + 1)} rel="next" className="inline-flex min-h-11 items-center gap-2 rounded-sm border border-border px-4 text-sm text-foreground transition-colors hover:border-foreground/40">
+                  Next <ArrowRight aria-hidden="true" size={16} />
+                </Link>
+              ) : (
+                <span />
+              )}
+            </nav>
+          )}
+          </>
         )}
         <p className="mt-10 max-w-2xl text-sm leading-relaxed text-muted-foreground">
           Estimates are a guide only. This website does not take bids. Read{' '}
