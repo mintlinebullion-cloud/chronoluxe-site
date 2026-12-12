@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
-import { TO_CONFIRM, type InfoItem } from '@/lib/auction-info'
+import type { InfoItem } from '@/lib/auction-info'
 
 type Props = { eyebrow: string; title: string; intro: string; items: InfoItem[]; asQuestions?: boolean }
 
@@ -46,11 +46,6 @@ export function AuctionInfoPage({ eyebrow, title, intro, items, asQuestions }: P
 function ItemText({ item }: { item: InfoItem }) {
   return (
     <div className="flex flex-col gap-2 pb-4">
-      {item.pending && (
-        <p className="w-fit rounded-sm border border-warning/40 bg-warning/10 px-2 py-1 text-xs font-medium uppercase tracking-[0.14em] text-warning-foreground">
-          {TO_CONFIRM}
-        </p>
-      )}
       <p className="text-sm leading-relaxed text-muted-foreground">{item.text}</p>
     </div>
   )

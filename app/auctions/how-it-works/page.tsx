@@ -4,7 +4,7 @@ import { howAuctionsWork } from '@/lib/auction-info'
 
 export const metadata: Metadata = {
   title: 'How our auctions work',
-  description: 'Registration, verification, fees, payment, collection and extension rules for Chrono Luxe online auctions in Dubai.',
+  description: 'Registration, bidding, fees, payment, deposits and delivery for Chrono Luxe online auctions in Dubai.',
   alternates: { canonical: '/auctions/how-it-works' },
 }
 
@@ -13,7 +13,7 @@ export default function HowAuctionsWorkPage() {
     <AuctionInfoPage
       eyebrow="Online auctions"
       title="How our auctions work"
-      intro="Every term below is confirmed in writing before an auction. Items marked to be confirmed have not been set yet, so no figure is shown."
+      intro="The terms for each auction are confirmed in writing before it starts."
       items={howAuctionsWork}
     />
   )

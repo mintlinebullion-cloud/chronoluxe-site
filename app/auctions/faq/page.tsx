@@ -4,7 +4,7 @@ import { auctionFaq } from '@/lib/auction-info'
 
 export const metadata: Metadata = {
   title: 'Auction FAQ',
-  description: 'Answers about Chrono Luxe online auctions: dates, start times, registration, deposits, fees and extension rules.',
+  description: 'Answers about Chrono Luxe online auctions: dates, start times, registration, fees, payment and deposits.',
   alternates: { canonical: '/auctions/faq' },
 }
 
@@ -13,7 +13,7 @@ export default function AuctionFaqPage() {
     <AuctionInfoPage
       eyebrow="Online auctions"
       title="Auction FAQ"
-      intro="Short answers to common questions. Anything marked to be confirmed will be set before bidding is offered."
+      intro="Short answers to common questions."
       items={auctionFaq}
       asQuestions
     />
