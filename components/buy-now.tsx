@@ -35,7 +35,7 @@ export function BuyNow({ slug, priceLabel }: { slug: string; priceLabel: string 
 
   if (clientSecret) {
     return (
-      <section aria-label="Secure checkout" className="mt-2 flex flex-col gap-3">
+      <section className="mt-2 flex flex-col gap-3">
         <p className="inline-flex items-center gap-2 text-xs text-muted-foreground">
           <Lock aria-hidden="true" size={14} /> This piece is held for you for 30 minutes while you pay.
         </p>
