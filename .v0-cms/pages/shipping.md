@@ -1,20 +1,22 @@
 ---
 title: "Shipping and delivery"
-description: "Delivery arrangements and charges must be confirmed for each item and destination before an order is agreed."
+description: "Delivery within Dubai only. Delivery time, cost and handover are confirmed in writing before each auction."
 date: '2026-12-11'
 status: published
 pageType: policy
 eyebrow: "Customer information"
 ---
 
-### Before you place an order
+### Delivery within Dubai only
 
-No standard delivery window, service area, shipping charge or carrier is currently published. Contact us before agreeing to a purchase and request written confirmation of:
+Chrono Luxe delivers auction lots within Dubai only. We do not ship to other emirates or outside the United Arab Emirates.
 
-- Whether delivery is available to your destination and the expected delivery window.
-- The delivery, handling and any other charges included in the total.
-- Tracking, handover and proof-of-delivery arrangements.
-- Any customs, import or export requirements or charges that may apply to your destination.
-- When responsibility for the item transfers to you.
+### Confirmed in writing before each auction
 
-Do not rely on an estimate until Chrono Luxe confirms it for the specific item and destination. The company must complete and approve its final delivery policy before enabling online checkout.
+Before each auction we confirm the following in writing for every lot:
+
+- The delivery time.
+- The delivery cost, if any.
+- How handover works, including identity checks and proof of delivery.
+
+Only the written confirmation for that auction applies. Contact us if you have a question about delivery for a specific lot.

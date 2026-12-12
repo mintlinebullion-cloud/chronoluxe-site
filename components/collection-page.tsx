@@ -192,24 +192,24 @@ export function CollectionPage({
         ) : collectionTotal > 0 ? (
           <div className="flex flex-col items-center gap-4 rounded-sm bg-muted px-6 py-16 text-center">
             <h2 className="font-serif text-3xl text-foreground">No pieces match these filters</h2>
-            <p className="max-w-md text-sm leading-relaxed text-muted-foreground">Try removing a filter, or ask our team to source a specific piece.</p>
+            <p className="max-w-md text-sm leading-relaxed text-muted-foreground">Try removing a filter. Lots are announced before each auction.</p>
             <div className="mt-2 flex flex-wrap justify-center gap-3">
               <Link href={basePath} className="inline-flex min-h-11 items-center rounded-sm border border-border bg-background px-5 text-sm font-medium text-foreground transition-colors hover:border-foreground/40">
                 Clear all filters
               </Link>
               <Link href="/contact" className="inline-flex min-h-11 items-center gap-2 rounded-sm bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90">
-                <MessageCircle aria-hidden="true" size={16} /> Ask about a piece
+                <MessageCircle aria-hidden="true" size={16} /> Register your interest
               </Link>
             </div>
           </div>
         ) : (
           <div className="flex flex-col items-center gap-4 rounded-sm bg-muted px-6 py-16 text-center">
-            <h2 className="font-serif text-3xl text-foreground">This collection is being updated</h2>
+            <h2 className="font-serif text-3xl text-foreground">No lots announced yet</h2>
             <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-              We only display verified pieces. Contact our team to ask about current availability.
+              Lots are announced before each auction. Register your interest to receive them.
             </p>
             <Link href="/contact" className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-sm bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90">
-              <MessageCircle aria-hidden="true" size={16} /> Ask about availability
+              <MessageCircle aria-hidden="true" size={16} /> Register your interest
             </Link>
           </div>
         )}

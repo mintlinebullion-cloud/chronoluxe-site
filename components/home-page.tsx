@@ -130,12 +130,14 @@ export function HomePage({
   brands,
   arrivals,
   auctions,
+  hasLots,
 }: {
   page: SitePage
   categories: HomeCategory[]
   brands: HomeBrand[]
   arrivals: HomeArrival[]
   auctions: AuctionDate[]
+  hasLots: boolean
 }) {
   return (
     <main id="main-content">
@@ -167,7 +169,7 @@ export function HomePage({
       </section>
 
       <TrustBar />
-      <NextAuctions dates={auctions} />
+      <NextAuctions dates={auctions} hasLots={hasLots} />
       <ShopByCategory categories={categories} />
       <ShopByBrand brands={brands} />
       <NewArrivals arrivals={arrivals} />

@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { CheckCircle2, Clock } from 'lucide-react'
 import { syncOrderFromSession } from '@/lib/orders'
-import { stripe } from '@/lib/stripe'
+import { notFound } from 'next/navigation'
+import { directSalesEnabled, stripe } from '@/lib/stripe'
 
 export const metadata: Metadata = { title: 'Order status', robots: { index: false } }
 
@@ -21,6 +22,7 @@ async function loadOrder(sessionId: string | undefined) {
 }
 
 export default async function CheckoutReturnPage({ searchParams }: { searchParams: Promise<{ session_id?: string }> }) {
+  if (!directSalesEnabled) notFound()
   const { session_id } = await searchParams
   const order = await loadOrder(session_id)
   const isPaid = order?.status === 'paid'

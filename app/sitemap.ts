@@ -3,10 +3,12 @@ import { cms, type ProductEntry, type SitePage } from '@/lib/cms'
 import { getPublicListings } from '@/lib/listings'
 import { getPublicImportedLots } from '@/lib/public-lots'
 import { siteUrl } from '@/lib/site-url'
+import { RETIRED_PAGE_SLUGS } from '@/lib/retired-pages'
 
 export const dynamic = 'force-dynamic'
 
 const staticRoutes = ['/', '/auctions', '/auctions/how-it-works', '/auctions/faq', '/contact']
+const SITEMAP_EXCLUDED_SLUGS = new Set(['promotion-terms'])
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date()
@@ -22,6 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const page of pages) {
       if (page.data.status !== 'published' || page.data.pageType === 'home') continue
       if (staticRoutes.includes(`/${page.slug}`)) continue
+      if (RETIRED_PAGE_SLUGS.has(page.slug) || SITEMAP_EXCLUDED_SLUGS.has(page.slug)) continue
       entries.push({
         url: `${siteUrl}/${page.slug}`,
         lastModified: now,

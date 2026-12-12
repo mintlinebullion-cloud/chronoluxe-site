@@ -5,7 +5,7 @@ import { START_TIME_PENDING, type AuctionDate } from '@/lib/auction-schedule'
 
 const statusLabel = { upcoming: 'Upcoming', live: 'Live', closed: 'Closed' } as const
 
-export function NextAuctions({ dates }: { dates: AuctionDate[] }) {
+export function NextAuctions({ dates, hasLots }: { dates: AuctionDate[]; hasLots: boolean }) {
   if (dates.length === 0) return null
   const next = dates[0]
 
@@ -18,7 +18,8 @@ export function NextAuctions({ dates }: { dates: AuctionDate[] }) {
           <p className="text-pretty text-sm leading-relaxed text-primary-foreground/75">
             Every Monday and Thursday, 8:00 PM to 10:00 PM Dubai time. Registration is by enquiry, and we confirm the details in writing.
           </p>
-          {next.startsAt && next.status === 'upcoming' ? (
+          {!hasLots && <p className="text-pretty text-sm leading-relaxed text-primary-foreground">Lots are announced before each auction.</p>}
+          {hasLots && next.startsAt && next.status === 'upcoming' ? (
             <div className="mt-2 flex flex-col gap-3">
               <p className="text-xs uppercase tracking-[0.16em] text-primary-foreground/60">Starts in</p>
               <AuctionCountdown target={next.startsAt} />
@@ -44,7 +45,7 @@ export function NextAuctions({ dates }: { dates: AuctionDate[] }) {
               </div>
               <div className="flex items-center gap-4">
                 <span className="rounded-sm border border-primary-foreground/30 px-2.5 py-1 text-xs uppercase tracking-[0.14em] text-primary-foreground/85">
-                  {statusLabel[date.status]}
+                  {hasLots ? statusLabel[date.status] : 'Lots to be announced'}
                 </span>
                 <Link
                   href={`/contact?auction=${date.isoDate}`}

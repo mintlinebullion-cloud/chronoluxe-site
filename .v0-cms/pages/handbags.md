@@ -1,6 +1,6 @@
 ---
 title: "Handbags"
-description: "Browse available handbag listings with item condition, AED pricing, stock status, supporting documents and delivery information shown for each published piece."
+description: "Handbag lots offered in Chrono Luxe online auctions in Dubai. Lots are announced before each auction, with terms confirmed in writing."
 date: '2026-12-11'
 status: published
 pageType: category
@@ -8,4 +8,4 @@ category: handbags
 eyebrow: "Handbags"
 ---
 
-Only published listings appear here. Contact us for item-specific details and written terms before making a purchase decision.
+Lots are announced before each auction. Register your interest to receive them, and read the written terms for each lot before the auction.

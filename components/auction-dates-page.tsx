@@ -31,10 +31,12 @@ function eventJsonLd(dates: AuctionDate[]) {
   }))
 }
 
-export function AuctionDatesPage({ page, dates }: { page: SitePage; dates: AuctionDate[] }) {
+export function AuctionDatesPage({ page, dates, hasLots }: { page: SitePage; dates: AuctionDate[]; hasLots: boolean }) {
   return (
     <main id="main" className="min-h-[70vh]">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(eventJsonLd(dates)).replace(/</g, '\\u003c') }} />
+      {hasLots && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(eventJsonLd(dates)).replace(/</g, '\\u003c') }} />
+      )}
       <section className="bg-primary text-primary-foreground">
         <div className="site-container flex flex-col gap-5 py-14 sm:py-20">
           <p className="text-xs uppercase tracking-[0.24em] text-accent">{page.data.eyebrow ?? 'Online auctions'}</p>
@@ -55,6 +57,11 @@ export function AuctionDatesPage({ page, dates }: { page: SitePage; dates: Aucti
 
       <section aria-labelledby="dates-title" className="site-container py-12 sm:py-16">
         <h2 id="dates-title" className="sr-only">Upcoming dates</h2>
+        {!hasLots && dates.length > 0 && (
+          <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
+            Lots are announced before each auction. No lots have been announced for the dates below yet.
+          </p>
+        )}
         {dates.length > 0 ? (
           <ol className="flex flex-col border-t border-border">
             {dates.map((date) => (
@@ -68,14 +75,16 @@ export function AuctionDatesPage({ page, dates }: { page: SitePage; dates: Aucti
                 </div>
                 <div className="flex flex-wrap items-center gap-3">
                   <span className="rounded-sm border border-border px-2 py-1 text-xs uppercase tracking-[0.16em] text-muted-foreground">
-                    {statusLabel[date.status]}
+                    {hasLots ? statusLabel[date.status] : 'Lots to be announced'}
                   </span>
-                  <Link
-                    href={`/auctions/${date.isoDate}`}
-                    className="inline-flex min-h-11 items-center rounded-sm border border-border px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted"
-                  >
-                    View lots <span className="sr-only">for {date.dateLabel}</span>
-                  </Link>
+                  {hasLots && (
+                    <Link
+                      href={`/auctions/${date.isoDate}`}
+                      className="inline-flex min-h-11 items-center rounded-sm border border-border px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+                    >
+                      View lots <span className="sr-only">for {date.dateLabel}</span>
+                    </Link>
+                  )}
                   {date.status !== 'closed' && (
                     <Link
                       href={`/contact?auction=${date.isoDate}`}

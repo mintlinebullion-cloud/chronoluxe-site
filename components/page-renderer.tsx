@@ -9,6 +9,7 @@ import { CONDITIONS } from '@/lib/listing-rules'
 import { getPublicListings } from '@/lib/listings'
 import { getAvailability, type Availability } from '@/lib/orders'
 import { isPriceApproved } from '@/lib/price-approvals'
+import { getPublicImportedLots } from '@/lib/public-lots'
 import { checkoutDisabledReason } from '@/lib/stripe'
 
 const dateOf = (product: ProductEntry) => (product as ProductEntry & { date?: string }).date ?? ''
@@ -19,7 +20,13 @@ export async function PageRenderer({ page, searchParams = {} }: { page: SitePage
   }
 
   if (page.data.category === 'auctions') {
-    return <AuctionDatesPage page={page} dates={getUpcomingAuctions(6)} />
+    let hasLots = false
+    try {
+      hasLots = (await getPublicImportedLots()).length > 0
+    } catch (error) {
+      console.error('Auction lot lookup failed', error)
+    }
+    return <AuctionDatesPage page={page} dates={getUpcomingAuctions(6)} hasLots={hasLots} />
   }
 
   const entries = (await cms.getEntries('products')) as ProductEntry[]
