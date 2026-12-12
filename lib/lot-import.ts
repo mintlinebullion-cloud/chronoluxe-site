@@ -5,8 +5,9 @@ export const LOT_COLUMNS = [
   'year', 'serial_private', 'starting_bid_AED', 'reserve_AED', 'deposit_AED', 'photo_files', 'notes',
 ] as const
 
-export const MAX_LOTS = 12
-export const MAX_FILE_BYTES = 200_000
+export const MAX_LOTS = 146
+/** 146 rows with every text field at its maximum stay under this, and under the 1 MB server action body limit. */
+export const MAX_FILE_BYTES = 600_000
 
 export type ParsedLot = {
   lotNo: number
@@ -99,6 +100,7 @@ export function checkLotCsv(text: string): ImportCheck {
   if (body.length > MAX_LOTS) errors.push({ row: 0, message: `The file has ${body.length} lots; the limit is ${MAX_LOTS}.` })
 
   const seenLots = new Set<number>()
+  const seenSlugs = new Set<string>()
 
   body.forEach((cells, index) => {
     const row = index + 2
@@ -160,10 +162,14 @@ export function checkLotCsv(text: string): ImportCheck {
     if (startingBidAED && reserveAED && reserveAED < startingBidAED) warnings.push({ row, field: 'reserve_AED', message: 'Reserve is below the opening bid.' })
     warnings.push({ row, field: 'photos', message: 'Shown publicly only after you upload at least one owner photo for this lot in admin.' })
 
-    if (lotNo !== null && category && brand && model && boxAndPapers !== null && year !== undefined && condition.toLowerCase() === 'new') {
+    const slug = lotNo !== null && brand && model ? lotSlug(lotNo, brand, model) : null
+    if (slug && seenSlugs.has(slug)) issue('slug', `Page address "${slug}" appears more than once.`)
+    else if (slug) seenSlugs.add(slug)
+
+    if (slug && lotNo !== null && category && brand && model && boxAndPapers !== null && year !== undefined && condition.toLowerCase() === 'new') {
       lots.push({
         lotNo,
-        slug: lotSlug(lotNo, brand, model),
+        slug,
         category,
         brand,
         model,

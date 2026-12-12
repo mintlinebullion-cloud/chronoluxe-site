@@ -15,6 +15,11 @@ export type ImportState =
   | { status: 'preview'; fileName: string; hash: string; csv: string; rows: PreviewRow[]; warnings: RowIssue[]; existingLots: number[] }
   | { status: 'committed'; inserted: number; updated: number }
 
+const UPSERT_FIELDS = [
+  'slug', 'category', 'brand', 'model', 'reference', 'condition', 'boxAndPapers', 'startingBidAED', 'papersDetails',
+  'year', 'serialPrivate', 'reserveAED', 'depositAED', 'photoFiles', 'notes', 'importId',
+] as const
+
 const MIGRATION_HINT = 'The import tables do not exist yet. Run scripts/006-imported-lots.sql first.'
 
 function isMissingTable(error: unknown) {
@@ -35,7 +40,7 @@ export async function previewImport(_prev: ImportState, formData: FormData): Pro
   const actor = await requireAdmin()
   const file = formData.get('file')
   if (!(file instanceof File) || file.size === 0) return { status: 'error', message: 'Choose a CSV file.' }
-  if (file.size > MAX_FILE_BYTES) return { status: 'error', message: 'The file is larger than 200 KB.' }
+  if (file.size > MAX_FILE_BYTES) return { status: 'error', message: `The file is larger than ${MAX_FILE_BYTES / 1000} KB.` }
   if (!/\.csv$/i.test(file.name)) return { status: 'error', message: 'The file must be a .csv export of your spreadsheet.' }
 
   const csv = await file.text()
@@ -95,9 +100,9 @@ export async function commitImport(_prev: ImportState, formData: FormData): Prom
         .values({ actor, action: 'committed', fileName, fileSha256: hash, rowCount: lotNumbers.length, inserted, updated, lotNumbers })
         .returning({ id: lotImportAudit.id })
 
-      for (const lot of check.lots) {
-        const values = {
-          slug: lot.slug,
+      const rows = check.lots.map((lot) => ({
+        lotNo: lot.lotNo,
+        slug: lot.slug,
           category: lot.category,
           brand: lot.brand,
           model: lot.model,
@@ -111,14 +116,20 @@ export async function commitImport(_prev: ImportState, formData: FormData): Prom
           reserveAED: lot.reserveAED,
           depositAED: lot.depositAED,
           photoFiles: lot.photoFiles,
-          notes: lot.notes,
-          importId: auditRow.id,
-        }
-        await tx
-          .insert(importedLotsAdmin)
-          .values({ lotNo: lot.lotNo, ...values })
-          .onConflictDoUpdate({ target: importedLotsAdmin.lotNo, set: { ...values, updatedAt: sql`now()` } })
-      }
+        notes: lot.notes,
+        importId: auditRow.id,
+      }))
+      // One statement for the whole batch: lot numbers are unique within the file, so no row is touched twice.
+      await tx
+        .insert(importedLotsAdmin)
+        .values(rows)
+        .onConflictDoUpdate({
+          target: importedLotsAdmin.lotNo,
+          set: {
+            ...Object.fromEntries(UPSERT_FIELDS.map((field) => [field, sql.raw(`excluded."${importedLotsAdmin[field].name}"`)])),
+            updatedAt: sql`now()`,
+          },
+        })
       return { inserted, updated }
     })
 
