@@ -11,4 +11,4 @@ Chrono Luxe is a Dubai-based brand for watches, handbags, accessories and auctio
 
 We aim to present item-specific information clearly. Before any purchase or auction participation, ask us to confirm the item or event, current availability, supporting documentation, total price, delivery arrangements and applicable terms in writing.
 
-Chrono Luxe trades as Chrono Lux for Auctions Organizing, a sole establishment licensed in Dubai (licence no. 1582747). See [Company details](/company) for the full licence information.
+The registered legal entity, active licence and permitted operating scope are being verified against official records. See [Company details](/company) for the editable fields that must be confirmed before launch.

@@ -1,18 +1,14 @@
 ---
-title: "Refunds and complaints"
-description: "How refunds are confirmed and returned to your original payment method, and how to raise a complaint."
+title: "Refund policy"
+description: "Refund eligibility, processing method and timing must be confirmed in the applicable written order terms."
 date: '2026-12-11'
 status: published
 pageType: policy
 eyebrow: "Customer information"
 ---
 
-## Refunds
+### Refund terms
 
-If a refund is due, we confirm in writing the amount, the method and the date processing begins. Funds are returned to the original payment method where possible. Card refunds are issued through Stripe; your bank may take additional time to post the refund after it is issued.
+A general refund window, method and processing timeframe have not been supplied for publication. Before making a purchase, request the written refund terms that apply to the specific item and transaction, including eligibility, exclusions, the refund method and expected processing steps.
 
-## Complaints
-
-Send complaints to chrono.luxedxb@gmail.com or call +971 55 968 8837 with a description of the issue and your order reference.
-
-You retain the right to contact the competent UAE authority or your payment provider under the applicable rules.
+No payment or refund is processed through this website. Chrono Luxe must approve and publish a complete refund policy, consistent with applicable law and its payment-provider requirements, before enabling online checkout. For an existing enquiry, contact us with the relevant reference and never send full card details.

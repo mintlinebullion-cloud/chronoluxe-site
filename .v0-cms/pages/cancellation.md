@@ -1,20 +1,14 @@
 ---
 title: "Order cancellations"
-description: "Close an enquiry free of charge before accepting a quote, or contact us promptly to cancel a confirmed order."
+description: "Cancellation eligibility and any applicable charges need to be stated in the written terms for the specific order."
 date: '2026-12-11'
 status: published
 pageType: policy
 eyebrow: "Customer information"
 ---
 
-## Before you accept
+### Before an order is agreed
 
-You may close an enquiry before accepting a sourcing quote without any charge.
+Online ordering is not currently enabled. A general cancellation window, cancellation fee or exceptions have not been supplied for publication. Ask for the written cancellation terms before agreeing to any transaction.
 
-## Cancelling a confirmed order
-
-Contact us promptly with your order reference. We check whether sourcing or dispatch has started and explain your cancellation options and any previously disclosed charges that may lawfully apply.
-
-## Refunds after cancellation
-
-If a refund is due, it is handled as described in our [refund policy](/refund-policy).
+For an existing direct enquiry, contact Chrono Luxe promptly with the order reference. The company must publish a complete, approved cancellation policy before accepting orders through online checkout.

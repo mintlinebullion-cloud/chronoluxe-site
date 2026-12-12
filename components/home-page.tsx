@@ -1,91 +1,185 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { Testimonials } from '@/components/home/testimonials'
 import { ArrowRight } from 'lucide-react'
+import { ProductCard } from '@/components/product-card'
+import { NextAuctions } from '@/components/home/next-auctions'
+import type { CollectionItem } from '@/components/collection-page'
+import type { AuctionDate } from '@/lib/auction-schedule'
 import type { SitePage } from '@/lib/cms'
+import { company } from '@/lib/company'
 
-export function HomePage({ page, categories }: { page: SitePage; categories: SitePage[] }) {
+export type HomeArrival = Pick<CollectionItem, 'product' | 'photo' | 'enquiryOnly'>
+export type HomeBrand = { name: string; count: number; href: string }
+export type HomeCategory = { page: SitePage; count: number }
+
+const sectionEyebrow = 'text-xs uppercase tracking-[0.22em] text-accent-ink'
+const sectionTitle = 'text-balance font-serif text-4xl leading-tight text-foreground sm:text-5xl'
+
+function TrustBar() {
+  const items = [
+    {
+      title: company.licenceNumber ? `Licence no. ${company.licenceNumber}` : company.legalName,
+      body: 'Registered company details',
+      href: '/company',
+    },
+    { title: 'A team in Dubai', body: company.address, href: '/contact' },
+    { title: 'Terms in writing', body: 'Condition, price and delivery confirmed before you pay', href: '/terms' },
+  ]
   return (
-    <main>
+    <section aria-label="Why buy from Chrono Luxe" className="border-b border-border bg-card">
+      <ul className="site-container grid sm:grid-cols-3">
+        {items.map((item) => (
+          <li key={item.title} className="border-b border-border last:border-b-0 sm:border-b-0 sm:border-r sm:last:border-r-0">
+            <Link
+              href={item.href}
+              className="flex min-h-24 flex-col justify-center gap-1 py-5 transition-colors hover:text-accent-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-ink sm:px-6 sm:first:pl-0"
+            >
+              <span className="font-serif text-xl leading-snug text-foreground">{item.title}</span>
+              <span className="text-sm leading-relaxed text-muted-foreground">{item.body}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+function ShopByCategory({ categories }: { categories: HomeCategory[] }) {
+  if (categories.length === 0) return null
+  return (
+    <section aria-labelledby="categories-title" className="site-container py-16 sm:py-20">
+      <div className="reveal flex flex-col gap-3">
+        <p className={sectionEyebrow}>Collections</p>
+        <h2 id="categories-title" className={sectionTitle}>Shop by category</h2>
+      </div>
+      <ul className="mt-10 grid border-t border-border sm:grid-cols-3">
+        {categories.map(({ page, count }) => (
+          <li key={page.slug} className="reveal border-b border-border sm:border-r sm:last:border-r-0">
+            <Link
+              href={`/${page.slug}`}
+              className="group flex min-h-32 items-end justify-between gap-4 py-6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-ink sm:px-6 sm:first:pl-0"
+            >
+              <span className="flex flex-col gap-1">
+                <span className="font-serif text-3xl text-foreground">{page.title}</span>
+                <span className="text-sm text-muted-foreground">{count} {count === 1 ? 'piece' : 'pieces'}</span>
+              </span>
+              <ArrowRight aria-hidden="true" size={20} className="mb-1 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-accent-ink" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+function ShopByBrand({ brands }: { brands: HomeBrand[] }) {
+  if (brands.length === 0) return null
+  return (
+    <section aria-labelledby="brands-title" className="bg-muted">
+      <div className="site-container py-16 sm:py-20">
+        <div className="reveal flex flex-col gap-3">
+          <p className={sectionEyebrow}>Houses</p>
+          <h2 id="brands-title" className={sectionTitle}>Shop by brand</h2>
+        </div>
+        <ul className="mt-10 flex flex-wrap gap-3">
+          {brands.map((brand) => (
+            <li key={brand.name} className="reveal">
+              <Link
+                href={brand.href}
+                className="inline-flex min-h-11 items-center gap-3 rounded-sm border border-foreground/15 bg-card px-4 text-sm text-foreground transition-colors hover:border-accent-ink hover:text-accent-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"
+              >
+                <span className="font-medium">{brand.name}</span>
+                <span className="text-muted-foreground">{brand.count}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+function NewArrivals({ arrivals }: { arrivals: HomeArrival[] }) {
+  if (arrivals.length === 0) return null
+  return (
+    <section className="site-container py-16 sm:py-24" aria-labelledby="arrivals-title">
+      <div className="reveal flex items-end justify-between gap-6">
+        <div className="flex flex-col gap-3">
+          <p className={sectionEyebrow}>New arrivals</p>
+          <h2 id="arrivals-title" className={sectionTitle}>Recently added</h2>
+        </div>
+        <Link href="/watches" className="hidden min-h-11 items-center gap-2 text-sm text-foreground underline-offset-4 hover:underline sm:inline-flex">
+          View all <ArrowRight aria-hidden="true" size={15} />
+        </Link>
+      </div>
+      <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-3">
+        {arrivals.map(({ product, photo, enquiryOnly }) => (
+          <div key={product.slug} className="reveal">
+            <ProductCard product={product} photo={photo} enquiryOnly={enquiryOnly} />
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+export function HomePage({
+  page,
+  categories,
+  brands,
+  arrivals,
+  auctions,
+}: {
+  page: SitePage
+  categories: HomeCategory[]
+  brands: HomeBrand[]
+  arrivals: HomeArrival[]
+  auctions: AuctionDate[]
+}) {
+  return (
+    <main id="main-content">
       <section className="hero-section bg-primary text-primary-foreground">
         <Image
           src="/chronoluxe-hero.png"
-          alt="Unbranded mechanical wristwatch photographed against midnight-blue velvet"
+          alt="Mechanical wristwatch photographed against midnight-blue velvet"
           fill
           priority
           sizes="100vw"
           className="hero-image object-cover"
         />
         <div className="hero-shade" aria-hidden="true" />
-        <div className="site-container hero-content relative z-10 flex min-h-[540px] items-center py-16 sm:min-h-[640px] lg:min-h-[700px]">
-          <div className="max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">{page.data.eyebrow ?? 'Dubai · United Arab Emirates'}</p>
-            <h1 className="mt-6 max-w-xl text-balance font-sans text-5xl font-medium leading-[1.04] tracking-[-0.045em] sm:text-6xl lg:text-7xl">{page.title}</h1>
-            <p className="mt-6 max-w-lg text-pretty text-base leading-relaxed text-primary-foreground/80 sm:text-lg">{page.description}</p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Link href="/watches" className="inline-flex min-h-12 items-center gap-3 bg-accent px-5 text-sm font-medium text-accent-foreground transition-colors hover:bg-background">
-                Explore the collection <ArrowRight aria-hidden="true" size={16} />
+        <div className="site-container relative z-10 flex min-h-[520px] items-end py-14 sm:min-h-[600px] sm:items-center lg:min-h-[680px]">
+          <div className="hero-copy flex max-w-xl flex-col gap-5">
+            <p className="text-xs uppercase tracking-[0.28em] text-accent">{page.data.eyebrow ?? 'Dubai · United Arab Emirates'}</p>
+            <h1 className="text-balance font-serif text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">{page.title}</h1>
+            {page.description && <p className="max-w-md text-pretty text-base leading-relaxed text-primary-foreground/80 sm:text-lg">{page.description}</p>}
+            <div className="mt-2 flex flex-wrap gap-3">
+              <Link href="/watches" className="inline-flex min-h-12 items-center gap-3 rounded-sm bg-accent px-6 text-sm font-medium text-primary transition-colors hover:bg-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+                Explore watches <ArrowRight aria-hidden="true" size={16} />
               </Link>
-              <Link href="/contact" className="inline-flex min-h-12 items-center border border-primary-foreground/45 px-5 text-sm text-primary-foreground transition-colors hover:bg-primary-foreground/10">
-                Speak with our team
+              <Link href="/auctions" className="inline-flex min-h-12 items-center rounded-sm border border-primary-foreground/40 px-6 text-sm text-primary-foreground transition-colors hover:bg-primary-foreground/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+                Auction dates
               </Link>
-            </div>
-            <div className="mt-10 max-w-xl border-l border-accent/70 pl-4 text-sm leading-relaxed text-primary-foreground/70">
-              Product availability and terms are confirmed directly before any purchase. No unverified inventory is shown.
             </div>
           </div>
         </div>
       </section>
 
-      <section className="site-container py-16 sm:py-20 lg:py-24" aria-labelledby="collections-title">
-        <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.17em] text-muted-foreground">The house</p>
-            <h2 id="collections-title" className="mt-3 text-balance text-3xl font-medium tracking-[-0.035em] text-foreground sm:text-4xl">Explore by collection</h2>
-          </div>
-          <p className="max-w-md text-sm leading-relaxed text-muted-foreground">Browse published pieces, or contact us for current availability and item-specific details.</p>
-        </div>
-        <div className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {categories.map((category) => (
-            <Link key={category.slug} href={`/${category.slug}`} className="group flex min-h-48 flex-col justify-between border border-border bg-card p-6 transition-colors hover:border-accent sm:min-h-56">
-              <span className="font-mono text-xs text-muted-foreground">COLLECTION</span>
-              <span>
-                <span className="block text-xl font-medium tracking-tight text-foreground">{category.title}</span>
-                <span className="mt-2 block line-clamp-2 text-sm leading-relaxed text-muted-foreground">{category.description}</span>
-                <span className="mt-5 inline-flex items-center gap-2 text-sm text-foreground">Discover <ArrowRight aria-hidden="true" size={15} className="transition-transform group-hover:translate-x-1" /></span>
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
+      <TrustBar />
+      <NextAuctions dates={auctions} />
+      <ShopByCategory categories={categories} />
+      <ShopByBrand brands={brands} />
+      <NewArrivals arrivals={arrivals} />
+      <Testimonials />
 
-      <section className="border-y border-border bg-muted/50">
-        <div className="site-container grid gap-10 py-14 sm:grid-cols-3 sm:gap-8 sm:py-16">
-          <div>
-            <span className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">Clear listings</span>
-            <h2 className="mt-3 text-lg font-medium text-foreground">Details before decisions</h2>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">A listing should state the item condition, AED price, availability, delivery terms and any supporting documents.</p>
+      <section className="border-t border-border">
+        <div className="site-container flex flex-col items-start gap-6 py-16 sm:flex-row sm:items-end sm:justify-between sm:py-20">
+          <div className="reveal flex max-w-2xl flex-col gap-4">
+            <h2 className={sectionTitle}>Looking for a specific piece?</h2>
+            <p className="text-base leading-relaxed text-muted-foreground">Tell us the brand, model or reference. We confirm availability, documents and terms in writing.</p>
           </div>
-          <div>
-            <span className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">Direct contact</span>
-            <h2 className="mt-3 text-lg font-medium text-foreground">A local team in Dubai</h2>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Ask our team about a specific piece and request its terms in writing before making a purchase decision.</p>
-          </div>
-          <div>
-            <span className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">Company details</span>
-            <h2 className="mt-3 text-lg font-medium text-foreground">Know who you are contacting</h2>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Chrono Lux for Auctions Organizing is a licensed sole establishment in Dubai, licence no. 1582747. See the full <Link href="/company" className="underline underline-offset-4">company details</Link>.</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="site-container py-16 sm:py-20">
-        <div className="flex flex-col gap-6 border-b border-border pb-10 sm:flex-row sm:items-end sm:justify-between">
-          <div className="max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-[0.17em] text-muted-foreground">Enquiries</p>
-            <h2 className="mt-3 text-balance text-3xl font-medium tracking-[-0.035em] text-foreground sm:text-4xl">Looking for a specific piece?</h2>
-            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Tell us what you are looking for. We will confirm availability, documentation and the applicable terms directly.</p>
-          </div>
-          <Link href="/contact" className="inline-flex min-h-12 shrink-0 items-center justify-center gap-3 border border-primary px-5 text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-primary-foreground">
+          <Link href="/contact" className="inline-flex min-h-12 shrink-0 items-center gap-3 rounded-sm bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-ink">
             Contact Chrono Luxe <ArrowRight aria-hidden="true" size={16} />
           </Link>
         </div>
