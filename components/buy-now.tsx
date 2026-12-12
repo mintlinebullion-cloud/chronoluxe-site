@@ -1,57 +1,96 @@
 'use client'
 
-import { useCallback, useState } from 'react'
-import Link from 'next/link'
+import { useRef, useState, useTransition } from 'react'
 import { EmbeddedCheckout, EmbeddedCheckoutProvider } from '@stripe/react-stripe-js'
 import { loadStripe } from '@stripe/stripe-js'
-import { CheckCircle2, ShoppingBag, X } from 'lucide-react'
-import { startCheckoutSession } from '@/app/actions/checkout'
+import { Turnstile, type TurnstileInstance } from '@marsidev/react-turnstile'
+import { Loader2, Lock, ShoppingBag } from 'lucide-react'
+import { startCheckout } from '@/app/actions/checkout'
 
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY as string)
+const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
 
-export function BuyNow({ slug, priceLabel, onRequest }: { slug: string; priceLabel: string; onRequest: boolean }) {
-  const [open, setOpen] = useState(false)
-  const [complete, setComplete] = useState(false)
-  const fetchClientSecret = useCallback(() => startCheckoutSession(slug), [slug])
+export function BuyNow({ slug, priceLabel }: { slug: string; priceLabel: string }) {
+  const [clientSecret, setClientSecret] = useState<string | null>(null)
+  const [error, setError] = useState<string | null>(null)
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null)
+  const [isPending, startTransition] = useTransition()
+  const turnstileRef = useRef<TurnstileInstance>(null)
 
-  if (complete) {
-    return (
-      <div role="status" className="flex items-start gap-3 border border-border bg-muted p-5 text-sm leading-relaxed text-foreground">
-        <CheckCircle2 aria-hidden="true" size={20} className="mt-0.5 shrink-0 text-accent" />
-        <p>Thank you. Your payment was received and a receipt has been emailed to you. Our team will contact you to confirm {onRequest ? 'sourcing and ' : ''}insured delivery within the UAE.</p>
-      </div>
-    )
+  function handleBuy() {
+    if (!turnstileToken) return
+    const token = turnstileToken
+    setError(null)
+    startTransition(async () => {
+      const result = await startCheckout(slug, token)
+      if ('error' in result) {
+        setError(result.error)
+        setTurnstileToken(null)
+        turnstileRef.current?.reset()
+      } else {
+        setClientSecret(result.clientSecret)
+      }
+    })
   }
 
-  if (!open) {
+  if (clientSecret) {
     return (
-      <div className="flex flex-col gap-3">
-        <button type="button" onClick={() => setOpen(true)} className="inline-flex min-h-12 items-center justify-center gap-2 bg-primary px-6 text-sm font-medium text-primary-foreground hover:bg-primary/90">
-          <ShoppingBag aria-hidden="true" size={16} /> Buy now · {priceLabel}
-        </button>
-        <p className="text-xs leading-relaxed text-muted-foreground">
-          Secure payment by Stripe.{' '}
-          <Link href="/shipping" className="underline underline-offset-4 hover:text-foreground">Delivery within the UAE only</Link>.{' '}
-          <Link href="/returns" className="underline underline-offset-4 hover:text-foreground">7-day returns on unworn pieces</Link>.
-          {onRequest && ' This model is sourced after purchase; if we cannot deliver it as described, you receive a full refund.'}
+      <section className="mt-2 flex flex-col gap-3">
+        <p className="inline-flex items-center gap-2 text-xs text-muted-foreground">
+          <Lock aria-hidden="true" size={14} /> This piece is held for you for 30 minutes while you pay.
         </p>
-      </div>
+        <div className="overflow-hidden border border-border bg-card">
+          <EmbeddedCheckoutProvider stripe={stripePromise} options={{ clientSecret }}>
+            <EmbeddedCheckout />
+          </EmbeddedCheckoutProvider>
+        </div>
+      </section>
     )
   }
+
+  if (!turnstileSiteKey) {
+    return (
+      <p role="status" className="mt-2 text-sm text-muted-foreground">
+        Online checkout is temporarily unavailable. Please contact us to purchase this piece.
+      </p>
+    )
+  }
+
+  const waitingForCheck = !turnstileToken && !isPending
 
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex items-center justify-between">
-        <p className="text-sm font-medium text-foreground">Checkout</p>
-        <button type="button" onClick={() => setOpen(false)} className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
-          <X aria-hidden="true" size={15} /> Close
-        </button>
-      </div>
-      <div id="checkout" className="overflow-hidden rounded-sm bg-card">
-        <EmbeddedCheckoutProvider stripe={stripePromise} options={{ fetchClientSecret, onComplete: () => setComplete(true) }}>
-          <EmbeddedCheckout />
-        </EmbeddedCheckoutProvider>
-      </div>
+    <div className="mt-2 flex flex-col gap-3">
+      <Turnstile
+        ref={turnstileRef}
+        siteKey={turnstileSiteKey}
+        options={{ action: 'checkout', theme: 'auto', size: 'flexible' }}
+        onSuccess={setTurnstileToken}
+        onExpire={() => setTurnstileToken(null)}
+        onError={() => {
+          setTurnstileToken(null)
+          setError('The security check could not load. Please refresh the page and try again.')
+        }}
+      />
+      <button
+        type="button"
+        onClick={handleBuy}
+        disabled={isPending || !turnstileToken}
+        aria-describedby={waitingForCheck ? `turnstile-hint-${slug}` : undefined}
+        className="inline-flex min-h-12 w-full items-center justify-center gap-2 bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-70 sm:w-auto"
+      >
+        {isPending ? <Loader2 aria-hidden="true" size={16} className="animate-spin" /> : <ShoppingBag aria-hidden="true" size={16} />}
+        {isPending ? 'Preparing secure checkout…' : `Buy now · ${priceLabel}`}
+      </button>
+      {waitingForCheck && (
+        <p id={`turnstile-hint-${slug}`} className="text-xs text-muted-foreground">
+          Complete the security check above to continue.
+        </p>
+      )}
+      {error && (
+        <p role="alert" className="text-sm text-destructive">
+          {error}
+        </p>
+      )}
     </div>
   )
 }

@@ -1,24 +1,22 @@
 ---
 title: "Shipping and delivery"
-description: "Delivery is currently offered within the United Arab Emirates only."
+description: "Delivery within Dubai only. Delivery time, cost and handover are confirmed in writing before each auction."
 date: '2026-12-11'
 status: published
 pageType: policy
 eyebrow: "Customer information"
 ---
 
-## Where we deliver
+### Delivery within Dubai only
 
-Delivery is currently offered **within the UAE only**.
+Chrono Luxe delivers auction lots within Dubai only. We do not ship to other emirates or outside the United Arab Emirates.
 
-## Before you order
+### Confirmed in writing before each auction
 
-The written quote, or the product page for fixed-price pieces, states the destination, delivery method, charges and the expected delivery date or window before you accept.
+Before each auction we confirm the following in writing for every lot:
 
-## If timing changes
+- The delivery time.
+- The delivery cost, if any.
+- How handover works, including identity checks and proof of delivery.
 
-If the delivery timing changes after confirmation, we explain the change and the options available to you under the applicable terms and your rights.
-
-## Damaged or not as described
-
-If an item arrives damaged or differs from its description, contact us with your order reference and photographs if available so we can arrange the appropriate remedy. Photographs help us assess the issue; they are not a condition for making a claim.
+Only the written confirmation for that auction applies. Contact us if you have a question about delivery for a specific lot.

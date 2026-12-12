@@ -1,6 +1,6 @@
 ---
 title: "Time, considered."
-description: "Discover watches, handbags, accessories and auction enquiries from Chrono Luxe in Dubai. Contact our team for current availability and item-specific details."
+description: "Watches, handbags and accessories from Dubai, with online auctions every Monday and Thursday."
 date: '2026-12-11'
 status: published
 pageType: home

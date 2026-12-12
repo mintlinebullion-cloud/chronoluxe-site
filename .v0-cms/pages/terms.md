@@ -1,33 +1,22 @@
 ---
-title: "Terms and sourcing"
-description: "How browsing, enquiries, written quotes, fixed-price purchases and sourced-on-request pieces work at Chrono Luxe."
+title: "Terms and conditions"
+description: "Please obtain the complete written terms for any item, order or auction before participating."
 date: '2026-12-11'
 status: published
 pageType: policy
 eyebrow: "Customer information"
 ---
 
-Chrono Luxe is the trading brand of CHRONO LUX FOR AUCTIONS ORGANIZING, a sole establishment in Dubai (trade licence 1582747, commercial registration 1374967).
+### Website information
 
-## Browsing and enquiries
+This site provides company information, product enquiries and auction-related information. Online bidding, order placement and card payments are not currently enabled. Browsing the site does not reserve an item or create an order.
 
-You may browse models and enquire about any piece. An enquiry alone creates no order or reservation.
+### Item and event terms
 
-## Sourced on request
+Descriptions, availability, condition, supporting documents, total price, applicable taxes or charges, payment arrangements, delivery, returns and cancellations must be confirmed in writing for each transaction or event. For auctions, request the event-specific rules, eligibility requirements, fee schedule and payment terms before registering or participating.
 
-"Sourced on request" means the piece is not held in stock when the model is displayed. Before you accept any order, we send a written quote stating:
+### Restricted activities and cross-border trade
 
-- the actual item's reference, photographs, condition and inclusions;
-- the total price in AED, including applicable taxes and any delivery charges;
-- the payment method and the policies that apply;
-- how long the quote remains valid.
+Do not list counterfeit or unauthorized branded goods. Before publishing high-value watches, precious metals, third-party goods or auction services, confirm the active licence scope and obtain written payment-provider clearance for the exact business model. This site does not support paid-per-bid auctions or collecting money on behalf of another seller. Confirm export, import, customs and destination restrictions for each item and route before agreeing to international delivery; do not ship where prohibited.
 
-If the price or availability changes before you accept, we send a revised quote for your approval.
-
-## Fixed-price pieces
-
-Where a product page shows a fixed AED price and a **Buy now** button, the total is shown before payment and card payment is processed securely by Stripe. Prices are set on our server and cannot be changed in the browser.
-
-## Invoices and your rights
-
-For completed sales we provide an Arabic invoice and can provide an English copy. Your mandatory consumer rights under UAE law are not affected by these terms.
+The company must obtain legal review and publish complete terms that reflect its active licence, actual operating model and applicable law before accepting online orders, bids or payments. This information page is not a substitute for transaction-specific terms or legal advice.

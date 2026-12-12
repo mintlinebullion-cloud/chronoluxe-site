@@ -1,49 +1,56 @@
 import Link from 'next/link'
-import { BrandLogo } from '@/components/brand-logo'
+import { BrandLockup } from '@/components/brand-mark'
+import { company } from '@/lib/company'
+import { getDictionary, type Locale } from '@/lib/i18n'
 
-const policyLinks = [
-  { href: '/shipping', label: 'Shipping & delivery' },
-  { href: '/returns', label: 'Returns' },
-  { href: '/refund-policy', label: 'Refunds' },
-  { href: '/cancellation', label: 'Cancellations' },
-  { href: '/privacy', label: 'Privacy' },
-  { href: '/terms', label: 'Terms & conditions' },
-  { href: '/authenticity', label: 'Authenticity' },
-  { href: '/faq', label: 'FAQs' },
-]
+const shopHrefs = ['/watches', '/handbags', '/accessories', '/auctions'] as const
+const policyHrefs = ['/shipping', '/returns', '/refund-policy', '/cancellation', '/authenticity', '/faq', '/privacy', '/terms'] as const
 
-export function SiteFooter() {
+function LinkList({ title, links }: { title: string; links: { href: string; label: string }[] }) {
+  return (
+    <div className="flex flex-col gap-4">
+      <h2 className="text-xs uppercase tracking-[0.2em] text-accent">{title}</h2>
+      <ul className="flex flex-col gap-3 text-sm text-primary-foreground/75">
+        {links.map((link) => (
+          <li key={link.href}>
+            <Link href={link.href} className="transition-colors hover:text-primary-foreground">{link.label}</Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+export function SiteFooter({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale)
   return (
     <footer className="bg-primary text-primary-foreground">
-      <div className="site-container grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1.1fr] lg:py-16">
-        <div>
-          <Link href="/" aria-label="Chrono Luxe home" className="inline-flex">
-            <BrandLogo tone="inverse" />
+      <div className="site-container grid gap-12 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr_1fr] lg:py-20">
+        <div className="flex flex-col gap-4">
+          <Link href="/" aria-label={t.home} className="w-fit">
+            <BrandLockup tone="dark" />
           </Link>
-          <p className="mt-7 max-w-xs text-sm leading-relaxed text-primary-foreground/75">A Dubai-based house for timepieces, handbags, accessories and auction enquiries.</p>
+          <p className="max-w-xs text-sm leading-relaxed text-primary-foreground/70">{t.footer.tagline}</p>
         </div>
-        <div>
-          <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-accent">Company</h2>
-          <p className="mt-4 text-sm leading-relaxed text-primary-foreground/75">Chrono Lux for Auctions Organizing, Sole Establishment. Licence no. 1582747, commercial registration no. 1374967.</p>
-          <p className="mt-2 text-sm leading-relaxed text-primary-foreground/75">Al Mateena, Dubai, United Arab Emirates</p>
-          <a className="mt-4 block text-sm underline-offset-4 hover:underline" href="tel:+971559688837">+971 55 968 8837</a>
-          <a className="mt-2 block break-all text-sm underline-offset-4 hover:underline" href="mailto:chrono.luxedxb@gmail.com">chrono.luxedxb@gmail.com</a>
+        <LinkList title={t.footer.shop} links={shopHrefs.map((href) => ({ href, label: t.nav[href] }))} />
+        <div className="flex flex-col gap-4">
+          <LinkList title={t.footer.care} links={policyHrefs.map((href) => ({ href, label: t.footer.policies[href] }))} />
+          {t.footer.englishOnly && <p className="max-w-xs text-xs leading-relaxed text-primary-foreground/60">{t.footer.englishOnly}</p>}
         </div>
-        <div>
-          <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-accent">Customer information</h2>
-          <ul className="mt-4 grid grid-cols-2 gap-x-5 gap-y-3 text-sm text-primary-foreground/75">
-            {policyLinks.map((link) => (
-              <li key={link.href}><Link href={link.href} className="underline-offset-4 hover:text-primary-foreground hover:underline">{link.label}</Link></li>
-            ))}
-            <li><Link href="/company" className="underline-offset-4 hover:text-primary-foreground hover:underline">Company details</Link></li>
-            <li><Link href="/contact" className="underline-offset-4 hover:text-primary-foreground hover:underline">Contact</Link></li>
-          </ul>
+        <div className="flex flex-col gap-4">
+          <h2 className="text-xs uppercase tracking-[0.2em] text-accent">{t.footer.contact}</h2>
+          <div className="flex flex-col gap-3 text-sm text-primary-foreground/75">
+            <p>{company.address}</p>
+            <a className="transition-colors hover:text-primary-foreground" href={company.phoneHref} dir="ltr">{company.phoneDisplay}</a>
+            <a className="break-all transition-colors hover:text-primary-foreground" href={`mailto:${company.email}`} dir="ltr">{company.email}</a>
+            <Link href="/company" className="transition-colors hover:text-primary-foreground">{t.footer.company}</Link>
+          </div>
         </div>
       </div>
       <div className="border-t border-primary-foreground/15">
         <div className="site-container flex flex-col gap-2 py-5 text-xs text-primary-foreground/60 sm:flex-row sm:items-center sm:justify-between">
-          <span>© {new Date().getFullYear()} CHRONO LUXE. All rights reserved.</span>
-          <span>Product and order terms must be confirmed in writing before purchase.</span>
+          <span>© {new Date().getFullYear()} {t.footer.rights}</span>
+          <span>{t.footer.payments}</span>
         </div>
       </div>
     </footer>

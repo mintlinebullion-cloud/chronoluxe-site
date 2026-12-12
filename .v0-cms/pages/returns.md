@@ -1,26 +1,16 @@
 ---
 title: "Returns and exchanges"
-description: "7-day change-of-mind returns within the UAE, plus remedies for defective or misdescribed items."
-date: '2026-12-11'
+description: "You may return a piece you bought at one of our auctions within 4 days of receiving it, unworn, unaltered and with its original box, papers and accessories."
+date: '2026-12-12'
 status: published
 pageType: policy
 eyebrow: "Customer information"
 ---
 
-## How to request a return or exchange
+You may return a piece you bought at one of our auctions within 4 days of receiving it. To qualify, the piece must be unworn, unaltered and in the same condition as when delivered, and returned with its original box, papers and accessories.
 
-Email us with your name, order reference and the reason for your request. We will explain the return method, address, transport arrangements and any lawfully applicable charges.
+How to return: email [chrono.luxedxb@gmail.com](mailto:chrono.luxedxb@gmail.com) or call [+971 55 968 8837](tel:+971559688837) within the 4 days with your lot number and the reason. We confirm the return in writing and arrange handover. Return shipping is paid by the buyer, unless the piece is damaged, defective or not as described on the lot, in which case we pay it.
 
-## 7-day returns
+Exchanges and repairs: if a piece is defective or not as described, we offer a repair, an exchange for an equivalent piece, or a refund, as agreed with you in writing.
 
-You can return a conforming piece within 7 days of delivery if it is unworn, unaltered and returned with its original box, papers, tags and accessories. Any different window or conditions for a specific piece are stated before you accept the order.
-
-## Defective, damaged, incomplete or not as described
-
-If an item is defective, damaged, incomplete or not as described, we review your request and provide the remedy required by applicable law, regardless of the 7-day window.
-
-## Exchanges
-
-Exchanges depend on availability. Any price difference is confirmed in writing before the exchange.
-
-Auction purchases follow the written terms of the auction in which they were bought. Your mandatory rights concerning defects and items that differ from their description are always preserved.
+This policy does not limit any right you have under the laws of the United Arab Emirates.

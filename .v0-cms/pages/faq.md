@@ -21,11 +21,11 @@ Supporting documents vary by item. Ask for the specific documents available for 
 
 ### How much does delivery cost and how long does it take?
 
-Delivery is offered within the UAE only. The delivery method, any charges and the expected delivery date or window are stated on the product page or in your written quote before you accept. See [Shipping and delivery](/shipping).
+Delivery availability, timing and charges need to be confirmed for the specific item and destination before an order is agreed. See [Shipping and delivery](/shipping).
 
 ### What is the return or refund window?
 
-You can return a conforming piece within 7 days of delivery if it is unworn, unaltered and returned with its original box, papers, tags and accessories. Defective, damaged, incomplete or misdescribed items are handled as required by applicable law, regardless of the 7-day window. Refunds go back to your original payment method. See [Returns](/returns) and [Refund policy](/refund-policy).
+A general return or refund window has not been provided for publication. Request and review the terms for the specific transaction before purchase. See [Returns](/returns) and [Refund policy](/refund-policy).
 
 ### How do I contact Chrono Luxe?
 

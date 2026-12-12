@@ -1,7 +1,7 @@
 import { Content } from 'v0-cms/react'
 import type { SitePage } from '@/lib/cms'
 
-export function ContentPage({ page }: { page: SitePage }) {
+export function ContentPage({ page, children }: { page: SitePage; children?: React.ReactNode }) {
   return (
     <main className="site-container min-h-[70vh] py-12 sm:py-16 lg:py-20">
       <article className="mx-auto max-w-3xl">
@@ -11,6 +11,7 @@ export function ContentPage({ page }: { page: SitePage }) {
         <div className="cms-prose mt-10 border-t border-border pt-8">
           <Content markdown={page.body} />
         </div>
+        {children}
       </article>
     </main>
   )

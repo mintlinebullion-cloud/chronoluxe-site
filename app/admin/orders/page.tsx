@@ -6,7 +6,12 @@ import { checkAdminAuthorization } from '@/lib/admin-auth'
 import { desc } from 'drizzle-orm'
 import { db } from '@/lib/db'
 import { orders, type Order } from '@/lib/db/schema'
-import { formatAmount } from '@/lib/email'
+
+function formatAmount(order: Pick<Order, 'amountTotal' | 'currency'>) {
+  return new Intl.NumberFormat('en-AE', { style: 'currency', currency: order.currency.toUpperCase() }).format(
+    order.amountTotal / 100,
+  )
+}
 
 export const metadata: Metadata = {
   title: 'Orders | Chrono Luxe',

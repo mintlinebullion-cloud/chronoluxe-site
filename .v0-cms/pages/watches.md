@@ -1,6 +1,6 @@
 ---
 title: "Watches"
-description: "Explore published timepieces from Chrono Luxe. Each listing should include the exact model, condition, price in AED, availability, supporting documents and confirmed delivery and return terms."
+description: "Watch lots offered in Chrono Luxe online auctions in Dubai. Lots are announced before each auction, with terms confirmed in writing."
 date: '2026-12-11'
 status: published
 pageType: category
@@ -8,4 +8,4 @@ category: watches
 eyebrow: "Timepieces"
 ---
 
-Only published listings appear here. Ask us to confirm current availability and review all item-specific terms before making a purchase decision.
+Lots are announced before each auction. Register your interest to receive them, and read the written terms for each lot before the auction.
