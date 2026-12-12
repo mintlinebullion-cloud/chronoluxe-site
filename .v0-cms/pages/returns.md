@@ -1,14 +1,16 @@
 ---
 title: "Returns and exchanges"
-description: "Return eligibility and exchange arrangements need to be confirmed in writing for each item before purchase."
-date: '2026-12-11'
+description: "You may return a piece you bought at one of our auctions within 4 days of receiving it, unworn, unaltered and with its original box, papers and accessories."
+date: '2026-12-12'
 status: published
 pageType: policy
 eyebrow: "Customer information"
 ---
 
-### Please confirm before purchase
+You may return a piece you bought at one of our auctions within 4 days of receiving it. To qualify, the piece must be unworn, unaltered and in the same condition as when delivered, and returned with its original box, papers and accessories.
 
-A standard return window, exchange policy and item-condition exceptions have not been supplied for publication. Before agreeing to a purchase, request the written return and exchange terms for that specific item, including the applicable time limit, condition requirements, process and responsibility for return shipping.
+How to return: email [chrono.luxedxb@gmail.com](mailto:chrono.luxedxb@gmail.com) or call [+971 55 968 8837](tel:+971559688837) within the 4 days with your lot number and the reason. We confirm the return in writing and arrange handover. Return shipping is paid by the buyer, unless the piece is damaged, defective or not as described on the lot, in which case we pay it.
 
-This notice does not create a return or exchange entitlement. Chrono Luxe must publish an approved policy that complies with applicable consumer-protection requirements before online checkout is enabled. If you have an existing enquiry, contact us with your order or listing reference; do not include payment card details.
+Exchanges and repairs: if a piece is defective or not as described, we offer a repair, an exchange for an equivalent piece, or a refund, as agreed with you in writing.
+
+This policy does not limit any right you have under the laws of the United Arab Emirates.
