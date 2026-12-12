@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const name = [lot.brand, lot.model, lot.reference].filter(Boolean).join(' ')
   return {
     title: `Lot ${lot.lotNo}: ${name}`,
-    description: `${name}, condition New. Online auction every Monday and Thursday, 8:00 PM to 10:00 PM Dubai time. Register your interest by enquiry.`,
+    description: `${name}, condition: ${lot.condition}. Online auction every Monday and Thursday, 8:00 PM to 10:00 PM Dubai time. Register your interest by enquiry.`,
     alternates: { canonical: `/lots/${lot.slug}` },
   }
 }
@@ -57,7 +57,7 @@ export default async function LotPage({ params }: { params: Params }) {
             )}
             <div className="flex justify-between gap-4 border-b border-border pb-2">
               <dt className="text-muted-foreground">Condition</dt>
-              <dd className="text-foreground">New</dd>
+              <dd className="text-foreground">{lot.condition}</dd>
             </div>
             {price !== null && (
               <div className="flex justify-between gap-4 border-b border-border pb-2">
@@ -66,9 +66,10 @@ export default async function LotPage({ params }: { params: Params }) {
               </div>
             )}
           </dl>
-          {lot.boxAndPapers && <p className="text-sm text-foreground">Complete with original box and papers</p>}
+          <p className="text-sm text-foreground">{lot.boxAndPapers ? 'Complete with original box and papers' : 'Not a complete box-and-papers set. Ask us what is included.'}</p>
+          {lot.publicNotes && <p className="text-sm leading-relaxed text-foreground">{lot.publicNotes}</p>}
           <p className="text-pretty text-sm leading-relaxed text-muted-foreground">
-            Online auctions every Monday and Thursday, 8:00 PM to 10:00 PM Dubai time. To take part, register your interest by enquiry. Dates, rules, fees and payment terms are published before each event.
+            Online auctions every Monday and Thursday, 8:00 PM to 10:00 PM Dubai time. To take part, register your interest by enquiry. Dates, rules, fees and payment terms are published before each event. The winning bidder pays by bank transfer using the details on the written invoice.
           </p>
           <Link
             href={`/contact?lot=${encodeURIComponent(lot.slug)}`}

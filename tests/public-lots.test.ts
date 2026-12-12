@@ -69,7 +69,7 @@ describe('public lot queries', () => {
         if (['node_modules', '.next', '.git', 'tests'].includes(name)) continue
         const path = join(dir, name)
         if (statSync(path).isDirectory()) walk(path)
-        else if (/\.(ts|tsx)$/.test(name) && readFileSync(path, 'utf8').includes('importedLotsAdmin')) offenders.push(relative(root, path))
+        else if (/\.(ts|tsx)$/.test(name) && readFileSync(path, 'utf8').includes('importedLotsAdmin')) offenders.push(relative(root, path).replace(/\\/g, '/'))
       }
     }
     for (const dir of ['app', 'components', 'lib']) walk(join(root, dir))
